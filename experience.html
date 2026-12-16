@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-page">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Experience & education · Tim Law</title>
+<title>Experience &amp; Education · Tim Law</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,6 +41,7 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem)
 .lgroup{position:absolute;left:0;top:0;width:calc(50% - 46px);display:flex;flex-direction:column;gap:10px;align-items:flex-end}
 .card,.stone{position:relative;font:inherit;text-align:left;border:0;cursor:pointer;color:var(--ink);transition:transform .2s,opacity .25s}
 .card{background:var(--paper);border-radius:12px;padding:12px 16px;width:100%;max-width:430px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 8px 18px rgba(20,50,40,.16)}
+.card img{float:left;object-fit:contain;margin:2px 12px 4px 0}.card:has(img) strong,.card:has(img) span{margin-left:44px}
 .card strong{display:block;font-family:var(--display);font-size:1.06rem;line-height:1.2}
 .card span{display:block;font-size:.92rem;margin-top:3px;color:#3d4f45}
 .stone{background:linear-gradient(180deg,#dfe2df,#b9beba);border-radius:99px;padding:8px 16px;font-size:.88rem;font-weight:500;box-shadow:0 3px 6px rgba(20,40,30,.3);max-width:430px}
@@ -79,18 +80,20 @@ dialog::backdrop{background:rgba(8,34,28,.72)}
 </style>
 <link rel="stylesheet" href="site.css">
 </head>
-<body>
-<div class="mast"><div class="mast-inner"><a class="brand" href="index.html" ><span class="mark" aria-hidden="true">≈</span>Tim Law</a><nav aria-label="Portfolio"><a href="projects.html">Projects</a><a href="reflections.html">Reflections</a><a href="coursework.html">Coursework</a><a href="experience.html" aria-current="page">Experience & education</a><a href="about.html">About me</a></nav></div></div>
+<body class="pane-page">
+<div class="mast"><div class="mast-inner"><a class="brand" href="index.html" ><img src="momo-in-the-swell.svg" width="37" height="37" alt="">Tim Law</a><nav aria-label="Portfolio"><a href="projects.html">Projects</a><a href="reflections.html">Reflections</a><a href="coursework.html">Coursework</a><a href="experience.html" aria-current="page">Experience &amp; Education</a><a href="about.html">About Me</a></nav></div></div>
 <header class="sea">
   <div class="in">
     <p class="dir">Makai, toward the sea</p>
-    <h1>Experience and education</h1>
+    <h1>Experience &amp; Education</h1>
     <p class="lead">Start at the shore with where I am now, then follow the stream upstream, mauka, toward the mountains and where it all began.</p>
     <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
   </div>
 </header>
+<div class="content-pane" id="river-pane" role="region" aria-label="Experience and education timeline" tabindex="0">
 <main id="valley"></main>
 <footer class="peak"><p>Mauka, where it began.</p></footer>
+</div>
 <button class="up" id="up">Back to the shore</button>
 
 <dialog id="dlg" aria-labelledby="d-title">
@@ -126,11 +129,37 @@ const heading = {work:"What I did",edu:"What I studied",cert:"What it covers"};
 const flowD = "M40 0 C18 50 62 50 40 100 C18 150 62 150 40 200";
 const valley = document.getElementById("valley");
 
+const logoDomains = {
+  "U.S. Air Force Reserve": "airforce.com",
+  "Central Pacific Bank": "cpb.bank",
+  "University of Hawaiʻi at Mānoa": "manoa.hawaii.edu",
+  "Atlassian": "atlassian.com",
+  "Veritas": "veritas.com",
+  "Amazon Web Services": "aws.amazon.com",
+  "Microsoft": "microsoft.com",
+  "Northwestern University, Kellogg School of Management": "kellogg.northwestern.edu",
+  "University of Washington": "washington.edu",
+  "Boeing": "boeing.com",
+  "Attorney General's Office of Washington State": "atg.wa.gov",
+  "Seattle Central College": "seattlecentral.edu",
+  "Valve Corporation": "valvesoftware.com",
+  "Genki Sushi": "genkisushiusa.com",
+  "Bellevue College": "bellevuecollege.edu"
+};
+
 function entry(kind, zone, a, b){
   const el = document.createElement("button");
   el.dataset.kind = kind;
   if(kind==="cert"){ el.className = "stone"; el.textContent = a+": "+b; }
   else { el.className = "card"+(kind==="work"?" work":""); el.innerHTML = "<strong></strong><span></span>"; el.firstChild.textContent = a; el.lastChild.textContent = b; }
+  if (kind !== "cert" && logoDomains[a]) {
+    const logo = document.createElement("img");
+    logo.src = "logos/" + logoDomains[a] + ".png";
+    logo.alt = "";
+    logo.width = 32;
+    logo.height = 32;
+    el.prepend(logo);
+  }
   el.setAttribute("aria-label", a+": "+b+" ("+kindName[kind]+")");
   el.addEventListener("click",()=>openEntry(kind,zone,a,b));
   return el;
@@ -210,8 +239,9 @@ document.getElementById("d-close").addEventListener("click",()=>dlg.close());
 dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
 
 const up = document.getElementById("up");
-up.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
-addEventListener("scroll",()=>up.classList.toggle("on", scrollY>600),{passive:true});
+const riverPane = document.getElementById("river-pane");
+up.addEventListener("click",()=>riverPane.scrollTo({top:0}));
+riverPane.addEventListener("scroll",()=>up.classList.toggle("on",riverPane.scrollTop>600),{passive:true});
 </script>
 </body>
 </html>

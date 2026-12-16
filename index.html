@@ -5,26 +5,46 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Applied computing portfolio · Tim Law</title>
 <link rel="stylesheet" href="site.css">
+<script defer src="ideas.js"></script>
+<script defer src="postcards.js"></script>
 </head>
-<body class="paper"><div class="mast"><div class="mast-inner"><a class="brand" href="index.html" aria-current="page"><span class="mark" aria-hidden="true">≈</span>Tim Law</a><nav aria-label="Portfolio"><a href="projects.html">Projects</a><a href="reflections.html">Reflections</a><a href="coursework.html">Coursework</a><a href="experience.html">Experience & education</a><a href="about.html">About me</a></nav></div></div>
+<body class="paper"><div class="mast"><div class="mast-inner"><a class="brand" href="index.html" aria-current="page"><img src="momo-in-the-swell.svg" width="37" height="37" alt="">Tim Law</a><nav aria-label="Portfolio"><a href="projects.html">Projects</a><a href="reflections.html">Reflections</a><a href="coursework.html">Coursework</a><a href="experience.html">Experience &amp; Education</a><a href="about.html">About Me</a></nav></div></div>
 <main class="folio">
 <section class="hero">
 <div class="intro">
-<p class="kicker">Applied computing portfolio</p>
 <h1>Tim Law is an<br><em>AI Program <br>Manager.</em></h1>
+<p class="school">AVP, AI Program Management<br>Central Pacific Bank</p>
 <p class="school">Graduate Certificate in Applied Computing<br>University of Hawaiʻi at Mānoa</p>
-<details class="ideas"><summary>Currently playing with AI to…</summary>
-<ul><li>Learn a language</li><li>Find recipes</li><li>Remind me to poke my cat</li><li>Summarize the group chat I muted three weeks ago</li><li>Predict which of my coworkers will reply-all next</li><li>Teach my smart fridge to judge me back</li></ul></details>
-<a class="primary" href="projects.html#cosplay-matcher">Explore Cosplay Matcher <span aria-hidden="true">↗</span></a>
+<section class="ideas" aria-labelledby="ideas-label"><p id="ideas-label">Currently playing with AI to…</p>
+<ul>
+  <li>Learn a language I can understand but never speak</li>
+  <li>Find recipes for groceries I can’t afford</li>
+  <li>Teach my fridge to judge my dinner</li>
+  <li>Remind me to pet my cat. She’s right here</li>
+  <li>Summarize the group chat I muted for a reason</li>
+  <li>Predict who’ll reply-all. It’s me</li>
+  <li>Ask if this meeting could’ve been a prompt</li>
+  <li>Turn a five-minute task into a subscription</li>
+  <li data-extra-ms="1000">Automate the part of my job I liked</li>
+  <li>Generate hobbies for the time this was supposed to save</li>
+  <li data-extra-ms="1000">Ask a data center whether to hang my laundry outside</li>
+  <li>Draft a sincere apology in my voice</li>
+  <li>Befriend the moon and ghostwrite both sides</li>
+  <li data-extra-ms="1000">Write my diary so I can learn how I felt</li>
+  <li data-extra-ms="1000">Raise my child on the free tier</li>
+  <li data-extra-ms="1000">Accelerate the decline of human civilization and society</li>
+</ul>
+<button class="next-idea" type="button" hidden>Next idea</button></section>
 </div>
-<figure class="print"><img src="surf-print.jpg" width="1536" height="1024" alt="Surf print of a tuxedo cat riding a longboard with a paddler off Waikīkī."><figcaption>Waikīkī, Oʻahu <span>Surf study · Digital illustration</span></figcaption></figure>
+<figure class="postcards">
+  <button id="postcard-deck" class="deck" type="button" aria-label="Show next postcard" aria-describedby="card-caption">
+    <span class="postcard" data-depth="0" data-caption="Waikīkī, Oʻahu · Surf study"><img src="surf-print.jpg" alt="Surf print of a tuxedo cat and a paddler off Waikīkī."></span>
+    <span class="postcard" data-depth="1" aria-hidden="true" data-caption="Momo catches a wave"><img src="surfing-momo.png" alt="Momo in a red harness riding a blue surfboard."></span>
+    <span class="postcard" data-depth="2" aria-hidden="true" data-caption="Out on the paddleboard"><img src="paddleboard.jpg" alt="Two paddlers and a white dog sharing a paddleboard near shore."></span>
+  </button>
+  <figcaption><span id="card-caption" aria-live="polite">1 / 3 · Waikīkī, Oʻahu · Surf study</span><label for="postcard-deck">Flip postcard ↻</label></figcaption>
+</figure>
 </section>
-<section class="directory"><h2>Explore the portfolio</h2>
-<div class="routes"><a href="projects.html" class="route"><span class="stamp island" aria-hidden="true">⌁</span><strong>Projects</strong><small>The island chain</small><span class="arrow" aria-hidden="true">↗</span></a>
-<a href="reflections.html" class="route"><span class="stamp night" aria-hidden="true">✦</span><strong>Reflections</strong><small>A night sky of seminar talks</small><span class="arrow" aria-hidden="true">↗</span></a>
-<a href="coursework.html" class="route"><span class="stamp surf" aria-hidden="true">≈</span><strong>Coursework</strong><small>The surf lineup</small><span class="arrow" aria-hidden="true">↗</span></a>
-<a href="experience.html" class="route"><span class="stamp valley" aria-hidden="true">⋒</span><strong>Experience & education</strong><small>From shore to headwaters</small><span class="arrow" aria-hidden="true">↗</span></a></div></section>
 </main>
-<footer class="colophon">Tim Law <span>University of Hawaiʻi at Mānoa · Fall 2026</span></footer>
 </body>
 </html>

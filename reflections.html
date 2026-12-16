@@ -1,296 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Reflections · Tim Law</title>
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<!doctype html><html lang="en" class="scroll-page"><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Reflections · Tim Law</title>
 <style>
-:root{
-  --night:#070d1f; --indigo:#131c42; --ink:#e8ecff; --muted:#a9b3d8;
-  --gold:#ffd98a; --teal:#7fd6cf; --ember:#ff9d6e;
-  --paper:#eef2fb; --paper-ink:#101733;
-  --display:"Fraunces",Georgia,serif; --body:"Figtree",system-ui,sans-serif;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:inherit}
-body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--body);
-  background:radial-gradient(ellipse at 50% 0%,var(--indigo),var(--night) 70%);background-color:var(--night)}
-header,main{max-width:1100px;margin:0 auto;padding:0 24px}
-header{padding-top:48px}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);margin:0 0 8px;letter-spacing:-.01em}
-header p{margin:0;max-width:58ch;line-height:1.5;font-size:1.05rem;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
-.chip{font:inherit;font-size:.9rem;font-weight:500;color:var(--ink);background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.22);border-radius:99px;padding:7px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
-.chip[aria-pressed="true"]{border-color:var(--c,var(--ink));background:rgba(255,255,255,.14)}
-.chip:focus-visible,.star:focus-visible,.entry:focus-visible,.close:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 30% 20%,#17294a,transparent 65%),#080f24;color:#f9f6eb;font:15px/1.55 system-ui;margin:0;min-height:100vh}h1,h2,h3{font:normal 46px/1.09 Georgia;margin:.25em 0}h2{font-size:29px}h3{font-size:21px}p{color:#c2d1e4;margin:8px 0 17px}small,b{color:#96e2dd;letter-spacing:2px;font:bold 11px system-ui;text-transform:uppercase;letter-spacing:1.7px}button,summary,g[role]{cursor:pointer}button{font:inherit;font-size:13px;border:1px solid #52617d;background:#152139;color:inherit;border-radius:24px;padding:8px 14px;margin:3px}button:hover,button[aria-pressed=true]{background:#f6e0aa;color:#0d1730;border-color:#f6e0aa}main{display:grid;grid-template-columns: minmax(0,2.2fr) minmax(300px,1fr);gap:3%;align-items:start;margin:22px 0}aside{background:#101b32e6;border:1px solid #34445e;border-radius:18px;padding:24px;}svg{width:100%;overflow:visible}svg text{font:500 16px system-ui;paint-order:stroke;stroke:#101c35;stroke-width:5;stroke-linejoin:round;fill:white;text-anchor:middle}g:hover .halo,g:focus .halo{stroke:white}.sky-page a{color:#a6dee6;font-size:13px;text-underline-offset:3px;margin-right:10px}article,details{border-top:1px solid #344460;padding:14px 0}article p{margin:6px 0}article button{margin:0 0 6px;padding:4px 10px}footer{font-size:13px;color:#acbdd6}i{display:inline-block;width:23px;border-top:2px solid #9ebad8;vertical-align:middle;margin:0 6px}em{font-style:normal;margin-right:14px;white-space:nowrap}nav{margin-left:-3px}summary{color:#dce8f9}#key{font-size:13px;color:#bdcce2;line-height:2.1;text-align:center}#reset{float:right} @media(max-width:880px){main{display:block}aside{margin-top:18px;max-height:none}h1{font-size:37px}}@media(max-width:550px){svg text{font-size:24px}button{padding:7px 10px}aside{padding:18px}#key{font-size:12px}}
 
-.skywrap{position:relative;margin-top:8px}
-svg#sky{display:block;width:100%;height:auto;overflow:visible}
-.star{cursor:pointer;outline:none;transition:opacity .25s}
-.star .ring{fill:none;stroke:var(--gold);stroke-width:2;opacity:0}
-.star:focus-visible .ring{opacity:1}
-.star .halo{transition:r .25s,opacity .25s;opacity:.22}
-.star:hover .halo{opacity:.5}
-.name{font:500 15px var(--body);fill:var(--muted);text-anchor:middle;pointer-events:none;transition:fill .2s}
-.star:hover .name,.star:focus-visible .name{fill:#fff}
-.cline{fill:none;stroke-width:1.4;stroke-dasharray:2 5;stroke-linecap:round;opacity:.75;transition:opacity .25s}
-.dim{opacity:.14!important}
-#tip{position:absolute;pointer-events:none;max-width:250px;padding:10px 14px;border-radius:10px;background:var(--paper);color:var(--paper-ink);font-size:.86rem;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transform:translate(-50%,-100%);transition:opacity .15s}
-#tip b{display:block;font-family:var(--display);font-size:.98rem;margin-bottom:2px}
-
-.list{list-style:none;margin:8px 0 80px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
-.entry{width:100%;text-align:left;font:inherit;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 16px;cursor:pointer;display:block;transition:opacity .25s}
-.entry strong{display:block;font-family:var(--display);font-size:1.02rem}
-.entry span{display:block;font-size:.86rem;color:var(--muted);margin-top:2px}
-.entry:hover{background:rgba(255,255,255,.1)}
-
-dialog{border:0;padding:0;width:min(680px,94vw);max-height:90vh;border-radius:18px;background:var(--paper);color:var(--paper-ink);box-shadow:0 24px 70px rgba(0,0,0,.6)}
-dialog::backdrop{background:rgba(3,6,18,.8)}
-.sheet{padding:32px 32px 28px}
-.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;color:#46517e;margin:0 0 6px}
-.theme-tag{font-weight:600;padding:2px 10px;border-radius:99px;background:#dfe5f7}
-.sheet h2{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin:4px 0 4px}
-.sheet .by{margin:0 0 16px;font-weight:500}
-.sheet .take{margin:0 0 18px;padding-left:14px;border-left:3px solid #c28a1f;font-family:var(--display);font-size:1.12rem;line-height:1.45}
-.sheet p.t{line-height:1.7;margin:0 0 14px;max-width:62ch}
-.close{font:inherit;font-weight:600;color:#fff;background:var(--paper-ink);border:0;border-radius:99px;padding:10px 22px;cursor:pointer;margin-top:6px}
-
-@media (max-width:700px){.name{display:none}.sheet{padding:24px 20px}}
-</style>
-<link rel="stylesheet" href="site.css">
-</head>
-<body>
-<div class="mast"><div class="mast-inner"><a class="brand" href="index.html" ><span class="mark" aria-hidden="true">≈</span>Tim Law</a><nav aria-label="Portfolio"><a href="projects.html">Projects</a><a href="reflections.html" aria-current="page">Reflections</a><a href="coursework.html">Coursework</a><a href="experience.html">Experience & education</a><a href="about.html">About me</a></nav></div></div>
-<header>
-  <h1>Reflections</h1>
-  <p>Guest talks from ICS 601 · Applied Computing Industry Seminar. Each star is a talk, and the lines join talks that share a theme.</p>
-  <button type="button" class="chip" id="featured-talk">Tim’s pick · Francisco Gonzalez on AI in the cloud ↗</button>
-  <div class="chips" id="chips" role="group" aria-label="Filter by theme"></div>
-</header>
-
-<main>
-  <div class="skywrap" id="wrap">
-    <svg id="sky" viewBox="0 0 1000 640" role="group" aria-label="Constellation of guest speakers"></svg>
-    <div id="tip" role="presentation"></div>
-  </div>
-  <ul class="list" id="list" aria-label="All reflections"></ul>
-</main>
-
-<dialog id="dlg" aria-labelledby="d-title">
-  <div class="sheet">
-    <div class="meta"><span class="theme-tag" id="d-theme"></span><span id="d-date"></span></div>
-    <h2 id="d-title"></h2>
-    <p class="by" id="d-by"></p>
-    <p class="take" id="d-take"></p>
-    <div id="d-body"></div>
-    <button class="close" id="d-close">Back to the sky</button>
-  </div>
-</dialog>
-
+.sky-page{max-width:1420px;margin:auto;padding:4vw;overflow-wrap:anywhere;overflow-x:clip}
+.chart-column { min-width:0 }
+.chart-column h1 { margin-top:0 }
+.chart-column section { margin-top:22px }
+.sky-page main { margin-top:10px }
+.sky-page section { min-width:0 }
+#sky { display:block; overflow:hidden }
+@media(prefers-reduced-motion:no-preference){.spark{animation:twinkle 8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes twinkle{0%,78%,100%{opacity:.85;transform:scale(1)}88%{opacity:1;transform:scale(1.18)}}}
+</style><link rel="stylesheet" href="site.css"></head><body><div class="mast"><div class="mast-inner"><a class="brand" href="index.html" ><img src="momo-in-the-swell.svg" width="37" height="37" alt="">Tim Law</a><nav aria-label="Portfolio"><a href="projects.html">Projects</a><a href="reflections.html" aria-current="page">Reflections</a><a href="coursework.html">Coursework</a><a href="experience.html">Experience &amp; Education</a><a href="about.html">About Me</a></nav></div></div>
+<div class="sky-page">
+<small>ICS 601　 /　 Fall 2026　 •　 Industry Seminars</small>
+<main><div class="chart-column"><h1>Reflections</h1><p>Nine talks, one question. What needs to be in place before we trust an AI agent to act?</p>
+<nav id="nav" aria-label="Filter talks by question"></nav>
+<section><svg viewBox="0 0 820 600" aria-label="Interactive map of nine seminar speakers" id="sky"></svg>
+<div id="key"><em><i></i>Compared by classmates</em><em><i style="border-top-style:dashed"></i>Suggested connection</em><br>
+<em style="color:#ffdb93">✦ Governance & ethics</em><em style="color:#80e2d8">✦ Industry practice</em><em style="color:#ffab89">✦ Research & data</em></div></section></div>
+<aside id="panel" aria-live="polite"></aside></main>
+</div>
 <script>
-const NS = "http://www.w3.org/2000/svg";
-const themes = {
-  ethics:{label:"AI ethics and governance",color:"#ffd98a"},
-  industry:{label:"Industry practice",color:"#7fd6cf"},
-  research:{label:"Research and data",color:"#ff9d6e"}
-};
-const body = ["Revised scribe and personal reflection forthcoming."];
-const speakers = [
-  {
-    "id": 1,
-    "name": "David Lim",
-    "talk": "Working in the Agentic Era",
-    "date": "Sep 9, 2026",
-    "theme": "industry",
-    "x": 610,
-    "y": 160,
-    "r": 8,
-    "take": "Working in the Agentic Era"
-  },
-  {
-    "id": 2,
-    "name": "Thomas Decloedt",
-    "talk": "Data Democracy Through Data Warehousing",
-    "date": "Sep 16, 2026",
-    "theme": "research",
-    "x": 860,
-    "y": 145,
-    "r": 8,
-    "take": "Data Democracy Through Data Warehousing"
-  },
-  {
-    "id": 3,
-    "name": "Anthony Maisonet",
-    "talk": "AI Security: Adversarial Testing, Misuse, and Defense",
-    "date": "Sep 30, 2026",
-    "theme": "ethics",
-    "x": 148,
-    "y": 160,
-    "r": 8,
-    "take": "AI Security: Adversarial Testing, Misuse, and Defense"
-  },
-  {
-    "id": 4,
-    "name": "Meilin Zhan",
-    "talk": "Loop Engineering: Building AI Systems That Act, Evaluate and Improve",
-    "date": "Oct 7, 2026",
-    "theme": "industry",
-    "x": 710,
-    "y": 270,
-    "r": 8,
-    "take": "Loop Engineering: Building AI Systems That Act, Evaluate and Improve"
-  },
-  {
-    "id": 5,
-    "name": "Charles Dickens",
-    "talk": "Evaluations: How Industry Tests Models Before and After Deployment",
-    "date": "Oct 14, 2026",
-    "theme": "research",
-    "x": 820,
-    "y": 395,
-    "r": 8,
-    "take": "Evaluations: How Industry Tests Models Before and After Deployment"
-  },
-  {
-    "id": 6,
-    "name": "Francisco Gonzalez",
-    "talk": "AI in the Cloud: Data Sovereignty, Infrastructure, and Real-World Tradeoffs",
-    "date": "Oct 21, 2026",
-    "theme": "ethics",
-    "x": 315,
-    "y": 280,
-    "r": 12,
-    "take": "AI in the Cloud: Data Sovereignty, Infrastructure, and Real-World Tradeoffs"
-  },
-  {
-    "id": 7,
-    "name": "Sanjiv Nathwani",
-    "talk": "AI and the Transformation of Work: Career Threats and Opportunities",
-    "date": "Nov 18, 2026",
-    "theme": "industry",
-    "x": 540,
-    "y": 440,
-    "r": 8,
-    "take": "AI and the Transformation of Work: Career Threats and Opportunities"
-  },
-  {
-    "id": 8,
-    "name": "Mahdi Belcaid",
-    "talk": "Agentic Systems with Pydantic AI",
-    "date": "Dec 2, 2026",
-    "theme": "industry",
-    "x": 690,
-    "y": 540,
-    "r": 8,
-    "take": "Agentic Systems with Pydantic AI"
-  },
-  {
-    "id": 9,
-    "name": "Shivam Kishore",
-    "talk": "Digital Transformation, AI Governance, and Sustainability",
-    "date": "Dec 8, 2026",
-    "theme": "ethics",
-    "x": 200,
-    "y": 450,
-    "r": 8,
-    "take": "Digital Transformation, AI Governance, and Sustainability"
-  }
-];
-const order = {ethics:[3,6,9],industry:[1,4,7,8],research:[2,5]};
-const byId = Object.fromEntries(speakers.map(s=>[s.id,s]));
-const sky = document.getElementById("sky");
-function el(tag, attrs, parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||sky).appendChild(e);return e;}
+const stars=[
+['David Lim',112,246,1,'Sep 9','Working in the Agentic Era','What knowledge does an agent need from the people doing the work?'],
+['Thomas Decloedt',343,193,2,'Sep 16','Data Democracy Through Data Warehousing','Can two people ask the same business question and get the same answer?'],
+['Anthony Maisonet',447,537,0,'Sep 30','AI Security, Misuse and Defense','What if the agent completes its task by breaking a rule?'],
+['Meilin Zhan',297,376,1,'Oct 7','Loop Engineering','How can one failed attempt improve the next hundred?'],
+['Charles Dickens',710,427,2,'Oct 14','Evaluating Models and Agents','How do we know that a passing score means good work?'],
+['Francisco Gonzalez',630,170,0,'Oct 21','AI in the Cloud','Who decides where data goes, who can use it and when to move it?'],
+['Sanjiv Nathwani',363,48,1,'Nov 18','AI and the Transformation of Work','If one task gets faster, does the entire process improve?'],
+['Mahdi Belcaid',515,309,1,'Dec 2','Agentic Systems with Pydantic AI','Which choices should the system make explicit before the model acts?'],
+['Shivam Kishore',104,86,0,'Dec 8','Digital Transformation, AI Governance and Sustainability','Who benefits from a new system, and who is prepared to use it?']]
+const edges=[
+[0,1,1,'Who knows the business?','Lim’s emphasis on industry knowledge explains why a warehouse designer needs to understand how staff use a measure before deciding how to store it.'],
+[1,5,1,'Choosing the right size','Decloedt asks what one row should represent. Gonzalez asks how much work one service should own. A classmate recognized the same design choice at two different scales.'],
+[5,6,3,'Should this step exist?','Gonzalez questions whether AI fits the problem. Nathwani goes one step further. Removing an unnecessary approval may save more time than automating it.'],
+[6,8,3,'Readiness for change','Nathwani puts people and processes at the center of workflow redesign. Kishore asks the same question of public institutions and the communities they serve.'],
+[8,0,3,'Thinking across disciplines','A reflection links Lim’s call for broader expertise to Kishore’s comparison of policy environments. What an agent can change depends on the institutions around it.'],
+[0,6,1,'Keeping knowledge current','Lim’s example of an internal knowledge base resurfaces in Nathwani’s discussion of work. Someone must keep procedures current if agents are going to rely on them.'],
+[0,3,2,'From context to action','Lim describes coordinating agents and giving them context. Zhan shows where to put the checks and feedback that guide each successive action.'],
+[1,3,1,'Trustworthy feedback','Decloedt tests the data pipeline. Zhan uses results to guide the next attempt. If the underlying data is wrong, a feedback loop can reinforce the mistake.'],
+[3,2,2,'Learning within limits','A scribe asks how an agent can improve its strategy while staying within its authority. Maisonet identifies the risk. Zhan makes permissions and human intervention part of the loop.'],
+[2,4,2,'A passing score can hide a shortcut','Maisonet raises the risk of deceptive behavior. Dickens shows why a benchmark should catch an agent that games the test. How it got the answer matters.'],
+[3,4,2,'Measuring the whole loop','Zhan follows an agent through attempts and corrections. Dickens asks how to score that work. Code can pass every unit test and still be hard for another developer to maintain.'],
+[4,5,3,'What are we failing to measure?','One reflection extends Dickens’s concern about evaluation lag to Gonzalez’s discussion of data centers. Capability can advance faster than our ability to measure its environmental cost.'],
+[3,7,2,'Where checks happen','Zhan describes a cycle of action and feedback. Belcaid’s demonstration shows where software can check a tool call, record what happened or interrupt the cycle.'],
+[7,5,2,'Making control concrete','Gonzalez asks who controls data and compute. Belcaid shows how the software around a model can restrict actions and track spending each time it runs.'],
+[1,7,1,'What does “West” mean?','Belcaid’s agent treated West as a state when the user meant a region. Decloedt’s warehouse design suggests a remedy. Define regions centrally and ask for clarification when a term is ambiguous.'],
+[6,7,1,'Whose turn is it?','Nathwani asks teams to map work end to end. In Belcaid’s shop example, an order process makes the next responsible person something the agent can look up.'],
+[5,8,3,'Who holds the authority?','Gonzalez describes the ability to change permissions and move data. Kishore brings the public interest into view. Who should have the authority to make those choices for a community?'],
+[2,7,2,'Limits on tool use','Maisonet describes agents as a security risk. Belcaid’s tool controls offer a place to limit what an agent can actually do, even when it misunderstands a request.'],
+[1,4,1,'An expected answer','Decloedt checks pipelines with queries whose answers are known. Dickens asks how to calibrate a benchmark when several answers could be good. That is where expert judgment enters.'],
+[4,6,3,'How costly is a mistake?','Dickens asks whether a scoring rubric matches expert judgment. Nathwani’s risk discussion adds a practical test. Which mistakes would actually matter to the person using the result?'],
+[2,5,3,'Access after deployment','Gonzalez emphasizes the ability to change access. Maisonet adds a reason to revisit it. An agent may use permissions in ways its owner did not anticipate.']]
+const filters=['All talks','Who defines the work?','How do we check an agent?','Who is accountable?'],colors=['#ffdb93','#80e2d8','#ffab89']
+const nameOf=i=>stars[i][0].split(' ')[1]
+let seed=601,rand=()=>((seed=seed*16807%2147483647)/2147483647)
+let bg=Array.from({length:350},()=>'<circle cx="'+rand()*820+'" cy="'+rand()*600+'" r="'+(.3+rand()*1.1)+'" fill="white" opacity="'+rand()*.55+'"/>').join('')+[125,205,270].map(r=>'<circle cx="410" cy="300" r="'+r+'" stroke="#809dc0" stroke-opacity=".18" fill="none" stroke-dasharray="'+(r===270?'1 0':'2 7')+'"/>').join('')
+let selected=-1,f=0,edge=-1
+function show(s=-1,t=0,e=-1){
+selected=s;f=t;edge=e
+nav.innerHTML=filters.map((x,i)=>'<button aria-pressed="'+(i===t&&s<0&&e<0)+'" onclick="show(-1,'+i+')">'+x+'</button>').join('')
+let active=edges.map(([a,b,c],i)=>e>=0?i===e:s>=0?a===s||b===s:t?c===t:i<14)
+let visible=new Set(edges.filter((x,i)=>active[i]).flatMap(x=>x.slice(0,2)))
+sky.innerHTML=bg+edges.map(([a,b,c,label],i)=>{
+if(!active[i])return ''
+let [,x,y]=stars[a],[,u,v]=stars[b],d='M'+x+' '+y+' L'+u+' '+v
+return '<g onclick="show(-1,0,'+i+')" role="button" aria-label="'+label+'"><title>'+label+'</title><path d="'+d+'" stroke="transparent" stroke-width="16"/><path d="'+d+'" stroke="'+(i>=14?'#ffdd96':'#aed9ec')+'" stroke-width="'+(e>=0?3:1.65)+'" opacity="'+(s<0&&!t&&e<0?.66:.95)+'" stroke-dasharray="'+(i>=14?'6 6':'none')+'"/></g>'}).join('')+
+stars.map(([n,x,y,c],i)=>'<g role="button" tabindex="0" aria-label="'+n+'" onclick="show('+i+')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();show('+i+')}" transform="translate('+x+' '+y+')" opacity="'+(visible.has(i)?1:.35)+'" fill="'+colors[c]+'"><circle r="34" fill-opacity=".055"/><circle class="halo" r="23" fill-opacity=".18" stroke="'+(s===i?'white':colors[c])+'" stroke-opacity=".7"/><path class="spark" style="animation-delay:-'+(i*1.73)+'s" d="M0 -22 L4 -4 L20 0 L4 4 L0 22 L-4 4 L-20 0 L-4 -4Z"/><circle r="5" fill="white"/><text y="43">'+(innerWidth<550?nameOf(i):n)+'</text></g>').join('')
+let intro='<button id="reset" onclick="show()">Reset</button>'
+if(s>=0){let [n,x,y,c,date,title,q]=stars[s];intro+='<small>'+date+' • 2026</small><h2>'+n+'</h2><h3>'+title+'</h3><p>'+q+'</p>'; if(s===5) intro+='<article><small>Seminar scribe · Tim Law</small><p>Gonzalez described a hospital that could keep its records on-site while choosing between a local model and a hosted API. My notes follow that example into a larger question: who can change where data lives and who gets access?</p><a href="francisco-gonzalez-scribe.pdf">Read my seminar scribe (PDF)</a></article>';}
+else if(e>=0)intro+='<small>Selected connection</small>'
+else if(t)intro+='<small>Shared question</small><h2>'+filters[t]+'</h2><p>Choose a pair to isolate its connection.</p>'
+else intro='<small>09 talks　 /　 14 comparisons</small><h2>Follow a thread</h2><p>Choose a star to see its connections, or select a line to read the comparison. Start with these three links across themes.</p><button onclick="show(5)">Tim’s pick · Francisco Gonzalez ✦</button><br><br>'
+let list=s<0&&!t&&e<0?[1,9,12]:edges.map((x,i)=>i).filter(i=>active[i])
+panel.innerHTML=intro+list.map(i=>{let [a,b,c,l,d]=edges[i];return '<article><small style="color:'+(i<14?'#93dcd6':'#ffdb93')+'">'+(i<14?'Class comparison':'Suggested link')+'</small><h3>'+l+'</h3><button onclick="show('+a+')">'+nameOf(a)+'</button> ↔ <button onclick="show('+b+')">'+nameOf(b)+'</button><p>'+d+'</p></article>'}).join('')
 
-/* background stars (seeded so the sky is stable) */
-let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
-const bg = el("g",{"aria-hidden":"true"});
-for(let i=0;i<150;i++) el("circle",{cx:rnd()*1000,cy:rnd()*640,r:.5+rnd()*1.3,fill:"#fff",opacity:.2+rnd()*.5},bg);
-
-/* faint star compass */
-const comp = el("g",{"aria-hidden":"true",stroke:"#a9b3d8","stroke-opacity":".22",fill:"none"});
-el("circle",{cx:500,cy:340,r:260},comp);
-el("circle",{cx:500,cy:340,r:200,"stroke-dasharray":"2 6"},comp);
-for(let a=0;a<32;a++){const t=a*Math.PI/16,long=a%4===0,r1=long?240:250;
-  el("line",{x1:500+r1*Math.cos(t),y1:340+r1*Math.sin(t),x2:500+260*Math.cos(t),y2:340+260*Math.sin(t)},comp);}
-const nl = el("text",{x:500,y:68,"text-anchor":"middle",fill:"#a9b3d8","fill-opacity":".6","font-size":"14","font-family":"Figtree, sans-serif",stroke:"none"},comp);
-nl.textContent = "Hōkūpaʻa";
-
-/* constellation lines */
-Object.keys(order).forEach(t=>{
-  el("polyline",{class:"cline","data-theme":t,stroke:themes[t].color,points:order[t].map(i=>byId[i].x+","+byId[i].y).join(" ")});
-});
-
-/* stars */
-const tip = document.getElementById("tip"), wrap = document.getElementById("wrap");
-speakers.forEach(s=>{
-  const c = themes[s.theme].color, k = s.r*2.3;
-  const g = el("g",{class:"star",tabindex:0,role:"button","data-theme":s.theme,"aria-label":s.name+": "+s.talk,transform:`translate(${s.x} ${s.y})`});
-  el("circle",{class:"halo",r:s.r*3,fill:c},g);
-  el("path",{d:`M0,${-k}L${.2*k},${-.2*k}L${k},0L${.2*k},${.2*k}L0,${k}L${-.2*k},${.2*k}L${-k},0L${-.2*k},${-.2*k}Z`,fill:c,opacity:.85},g);
-  el("circle",{r:s.r*.6,fill:"#fff"},g);
-  el("circle",{class:"ring",r:k+6},g);
-  const n = el("text",{class:"name",y:k+22},g); n.textContent = s.name;
-  const show = () => {
-    const r = g.getBoundingClientRect(), w = wrap.getBoundingClientRect();
-    tip.innerHTML = "<b></b><span></span>";
-    tip.firstChild.textContent = s.name; tip.lastChild.textContent = s.talk;
-    const x = Math.min(Math.max(r.left - w.left + r.width/2, 130), w.width - 130);
-    tip.style.left = x+"px"; tip.style.top = (r.top - w.top - 6)+"px"; tip.style.opacity = 1;
-  };
-  g.addEventListener("mouseenter",show); g.addEventListener("focus",show);
-  g.addEventListener("mouseleave",()=>tip.style.opacity=0); g.addEventListener("blur",()=>tip.style.opacity=0);
-  g.addEventListener("click",()=>openTalk(s));
-  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openTalk(s);}});
-});
-
-/* list below the sky (also the mobile view) */
-const list = document.getElementById("list");
-speakers.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(s=>{
-  const li = document.createElement("li"); li.dataset.theme = s.theme;
-  const b = document.createElement("button"); b.className = "entry";
-  b.innerHTML = "<strong></strong><span></span>";
-  b.firstChild.textContent = s.talk; b.lastChild.textContent = s.name+" · "+s.date;
-  b.style.borderLeft = "4px solid "+themes[s.theme].color;
-  b.addEventListener("click",()=>openTalk(s)); li.appendChild(b); list.appendChild(li);
-});
-
-/* theme filter */
-const chips = document.getElementById("chips");
-function chip(key,label,color){
-  const b = document.createElement("button"); b.className="chip"; b.setAttribute("aria-pressed", key==="all");
-  b.style.setProperty("--c",color); b.innerHTML = "<i></i><span></span>"; b.lastChild.textContent = label;
-  b.addEventListener("click",()=>setFilter(key)); b.dataset.key = key; chips.appendChild(b);
 }
-chip("all","All themes","#e8ecff");
-Object.keys(themes).forEach(k=>chip(k,themes[k].label,themes[k].color));
-function setFilter(key){
-  chips.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed", b.dataset.key===key));
-  document.querySelectorAll("[data-theme]").forEach(n=>n.classList.toggle("dim", key!=="all" && n.dataset.theme!==key));
-}
-
-/* reflection panel */
-const dlg = document.getElementById("dlg");
-document.getElementById("featured-talk").addEventListener("click", () => openTalk(byId[6]));
-function openTalk(s){
-  const t = themes[s.theme];
-  const tag = document.getElementById("d-theme"); tag.textContent = t.label;
-  document.getElementById("d-date").textContent = s.date;
-  document.getElementById("d-title").textContent = s.talk;
-  document.getElementById("d-by").textContent = "Guest speaker: "+s.name;
-  document.getElementById("d-take").textContent = "ICS 601 · Applied Computing Industry Seminar";
-  const bd = document.getElementById("d-body"); bd.innerHTML = "";
-  body.forEach(p=>{const e=document.createElement("p");e.className="t";e.textContent=p;bd.appendChild(e);});
-  tip.style.opacity = 0; dlg.showModal();
-}
-document.getElementById("d-close").addEventListener("click",()=>dlg.close());
-dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
-</script>
-</body>
-</html>
+show();window.onresize=()=>show(selected,f,edge)
+</script></body></html>
