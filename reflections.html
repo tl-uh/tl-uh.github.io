@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reflections · Tim Law</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#070d1f; --indigo:#131c42; --ink:#e8ecff; --muted:#a9b3d8;
+  --gold:#ffd98a; --teal:#7fd6cf; --ember:#ff9d6e;
+  --paper:#eef2fb; --paper-ink:#101733;
+  --display:"Fraunces",Georgia,serif; --body:"Figtree",system-ui,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--body);
+  background:radial-gradient(ellipse at 50% 0%,var(--indigo),var(--night) 70%);background-color:var(--night)}
+header,main{max-width:1100px;margin:0 auto;padding:0 24px}
+header{padding-top:48px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0;max-width:58ch;line-height:1.5;font-size:1.05rem;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.chip{font:inherit;font-size:.9rem;font-weight:500;color:var(--ink);background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.22);border-radius:99px;padding:7px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,var(--ink))}
+.chip[aria-pressed="true"]{border-color:var(--c,var(--ink));background:rgba(255,255,255,.14)}
+.chip:focus-visible,.star:focus-visible,.entry:focus-visible,.close:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+.skywrap{position:relative;margin-top:8px}
+svg#sky{display:block;width:100%;height:auto;overflow:visible}
+.star{cursor:pointer;outline:none;transition:opacity .25s}
+.star .ring{fill:none;stroke:var(--gold);stroke-width:2;opacity:0}
+.star:focus-visible .ring{opacity:1}
+.star .halo{transition:r .25s,opacity .25s;opacity:.22}
+.star:hover .halo{opacity:.5}
+.name{font:500 15px var(--body);fill:var(--muted);text-anchor:middle;pointer-events:none;transition:fill .2s}
+.star:hover .name,.star:focus-visible .name{fill:#fff}
+.cline{fill:none;stroke-width:1.4;stroke-dasharray:2 5;stroke-linecap:round;opacity:.75;transition:opacity .25s}
+.dim{opacity:.14!important}
+#tip{position:absolute;pointer-events:none;max-width:250px;padding:10px 14px;border-radius:10px;background:var(--paper);color:var(--paper-ink);font-size:.86rem;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transform:translate(-50%,-100%);transition:opacity .15s}
+#tip b{display:block;font-family:var(--display);font-size:.98rem;margin-bottom:2px}
+
+.list{list-style:none;margin:8px 0 80px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.entry{width:100%;text-align:left;font:inherit;color:var(--ink);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px 16px;cursor:pointer;display:block;transition:opacity .25s}
+.entry strong{display:block;font-family:var(--display);font-size:1.02rem}
+.entry span{display:block;font-size:.86rem;color:var(--muted);margin-top:2px}
+.entry:hover{background:rgba(255,255,255,.1)}
+
+dialog{border:0;padding:0;width:min(680px,94vw);max-height:90vh;border-radius:18px;background:var(--paper);color:var(--paper-ink);box-shadow:0 24px 70px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(3,6,18,.8)}
+.sheet{padding:32px 32px 28px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.88rem;color:#46517e;margin:0 0 6px}
+.theme-tag{font-weight:600;padding:2px 10px;border-radius:99px;background:#dfe5f7}
+.sheet h2{font-family:var(--display);font-size:1.75rem;line-height:1.2;margin:4px 0 4px}
+.sheet .by{margin:0 0 16px;font-weight:500}
+.sheet .take{margin:0 0 18px;padding-left:14px;border-left:3px solid #c28a1f;font-family:var(--display);font-size:1.12rem;line-height:1.45}
+.sheet p.t{line-height:1.7;margin:0 0 14px;max-width:62ch}
+.close{font:inherit;font-weight:600;color:#fff;background:var(--paper-ink);border:0;border-radius:99px;padding:10px 22px;cursor:pointer;margin-top:6px}
+
+@media (max-width:700px){.name{display:none}.sheet{padding:24px 20px}}
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="index.html" ><span class="mark" aria-hidden="true">≈</span>Tim Law</a><nav aria-label="Portfolio"><a href="projects.html">Projects</a><a href="reflections.html" aria-current="page">Reflections</a><a href="coursework.html">Coursework</a><a href="experience.html">Experience & education</a><a href="about.html">About me</a></nav></div></div>
+<header>
+  <h1>Reflections</h1>
+  <p>Guest talks from ICS 601 · Applied Computing Industry Seminar. Each star is a talk, and the lines join talks that share a theme.</p>
+  <button type="button" class="chip" id="featured-talk">Tim’s pick · Francisco Gonzalez on AI in the cloud ↗</button>
+  <div class="chips" id="chips" role="group" aria-label="Filter by theme"></div>
+</header>
+
+<main>
+  <div class="skywrap" id="wrap">
+    <svg id="sky" viewBox="0 0 1000 640" role="group" aria-label="Constellation of guest speakers"></svg>
+    <div id="tip" role="presentation"></div>
+  </div>
+  <ul class="list" id="list" aria-label="All reflections"></ul>
+</main>
+
+<dialog id="dlg" aria-labelledby="d-title">
+  <div class="sheet">
+    <div class="meta"><span class="theme-tag" id="d-theme"></span><span id="d-date"></span></div>
+    <h2 id="d-title"></h2>
+    <p class="by" id="d-by"></p>
+    <p class="take" id="d-take"></p>
+    <div id="d-body"></div>
+    <button class="close" id="d-close">Back to the sky</button>
+  </div>
+</dialog>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const themes = {
+  ethics:{label:"AI ethics and governance",color:"#ffd98a"},
+  industry:{label:"Industry practice",color:"#7fd6cf"},
+  research:{label:"Research and data",color:"#ff9d6e"}
+};
+const body = ["Revised scribe and personal reflection forthcoming."];
+const speakers = [
+  {
+    "id": 1,
+    "name": "David Lim",
+    "talk": "Working in the Agentic Era",
+    "date": "Sep 9, 2026",
+    "theme": "industry",
+    "x": 610,
+    "y": 160,
+    "r": 8,
+    "take": "Working in the Agentic Era"
+  },
+  {
+    "id": 2,
+    "name": "Thomas Decloedt",
+    "talk": "Data Democracy Through Data Warehousing",
+    "date": "Sep 16, 2026",
+    "theme": "research",
+    "x": 860,
+    "y": 145,
+    "r": 8,
+    "take": "Data Democracy Through Data Warehousing"
+  },
+  {
+    "id": 3,
+    "name": "Anthony Maisonet",
+    "talk": "AI Security: Adversarial Testing, Misuse, and Defense",
+    "date": "Sep 30, 2026",
+    "theme": "ethics",
+    "x": 148,
+    "y": 160,
+    "r": 8,
+    "take": "AI Security: Adversarial Testing, Misuse, and Defense"
+  },
+  {
+    "id": 4,
+    "name": "Meilin Zhan",
+    "talk": "Loop Engineering: Building AI Systems That Act, Evaluate and Improve",
+    "date": "Oct 7, 2026",
+    "theme": "industry",
+    "x": 710,
+    "y": 270,
+    "r": 8,
+    "take": "Loop Engineering: Building AI Systems That Act, Evaluate and Improve"
+  },
+  {
+    "id": 5,
+    "name": "Charles Dickens",
+    "talk": "Evaluations: How Industry Tests Models Before and After Deployment",
+    "date": "Oct 14, 2026",
+    "theme": "research",
+    "x": 820,
+    "y": 395,
+    "r": 8,
+    "take": "Evaluations: How Industry Tests Models Before and After Deployment"
+  },
+  {
+    "id": 6,
+    "name": "Francisco Gonzalez",
+    "talk": "AI in the Cloud: Data Sovereignty, Infrastructure, and Real-World Tradeoffs",
+    "date": "Oct 21, 2026",
+    "theme": "ethics",
+    "x": 315,
+    "y": 280,
+    "r": 12,
+    "take": "AI in the Cloud: Data Sovereignty, Infrastructure, and Real-World Tradeoffs"
+  },
+  {
+    "id": 7,
+    "name": "Sanjiv Nathwani",
+    "talk": "AI and the Transformation of Work: Career Threats and Opportunities",
+    "date": "Nov 18, 2026",
+    "theme": "industry",
+    "x": 540,
+    "y": 440,
+    "r": 8,
+    "take": "AI and the Transformation of Work: Career Threats and Opportunities"
+  },
+  {
+    "id": 8,
+    "name": "Mahdi Belcaid",
+    "talk": "Agentic Systems with Pydantic AI",
+    "date": "Dec 2, 2026",
+    "theme": "industry",
+    "x": 690,
+    "y": 540,
+    "r": 8,
+    "take": "Agentic Systems with Pydantic AI"
+  },
+  {
+    "id": 9,
+    "name": "Shivam Kishore",
+    "talk": "Digital Transformation, AI Governance, and Sustainability",
+    "date": "Dec 8, 2026",
+    "theme": "ethics",
+    "x": 200,
+    "y": 450,
+    "r": 8,
+    "take": "Digital Transformation, AI Governance, and Sustainability"
+  }
+];
+const order = {ethics:[3,6,9],industry:[1,4,7,8],research:[2,5]};
+const byId = Object.fromEntries(speakers.map(s=>[s.id,s]));
+const sky = document.getElementById("sky");
+function el(tag, attrs, parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||sky).appendChild(e);return e;}
+
+/* background stars (seeded so the sky is stable) */
+let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+const bg = el("g",{"aria-hidden":"true"});
+for(let i=0;i<150;i++) el("circle",{cx:rnd()*1000,cy:rnd()*640,r:.5+rnd()*1.3,fill:"#fff",opacity:.2+rnd()*.5},bg);
+
+/* faint star compass */
+const comp = el("g",{"aria-hidden":"true",stroke:"#a9b3d8","stroke-opacity":".22",fill:"none"});
+el("circle",{cx:500,cy:340,r:260},comp);
+el("circle",{cx:500,cy:340,r:200,"stroke-dasharray":"2 6"},comp);
+for(let a=0;a<32;a++){const t=a*Math.PI/16,long=a%4===0,r1=long?240:250;
+  el("line",{x1:500+r1*Math.cos(t),y1:340+r1*Math.sin(t),x2:500+260*Math.cos(t),y2:340+260*Math.sin(t)},comp);}
+const nl = el("text",{x:500,y:68,"text-anchor":"middle",fill:"#a9b3d8","fill-opacity":".6","font-size":"14","font-family":"Figtree, sans-serif",stroke:"none"},comp);
+nl.textContent = "Hōkūpaʻa";
+
+/* constellation lines */
+Object.keys(order).forEach(t=>{
+  el("polyline",{class:"cline","data-theme":t,stroke:themes[t].color,points:order[t].map(i=>byId[i].x+","+byId[i].y).join(" ")});
+});
+
+/* stars */
+const tip = document.getElementById("tip"), wrap = document.getElementById("wrap");
+speakers.forEach(s=>{
+  const c = themes[s.theme].color, k = s.r*2.3;
+  const g = el("g",{class:"star",tabindex:0,role:"button","data-theme":s.theme,"aria-label":s.name+": "+s.talk,transform:`translate(${s.x} ${s.y})`});
+  el("circle",{class:"halo",r:s.r*3,fill:c},g);
+  el("path",{d:`M0,${-k}L${.2*k},${-.2*k}L${k},0L${.2*k},${.2*k}L0,${k}L${-.2*k},${.2*k}L${-k},0L${-.2*k},${-.2*k}Z`,fill:c,opacity:.85},g);
+  el("circle",{r:s.r*.6,fill:"#fff"},g);
+  el("circle",{class:"ring",r:k+6},g);
+  const n = el("text",{class:"name",y:k+22},g); n.textContent = s.name;
+  const show = () => {
+    const r = g.getBoundingClientRect(), w = wrap.getBoundingClientRect();
+    tip.innerHTML = "<b></b><span></span>";
+    tip.firstChild.textContent = s.name; tip.lastChild.textContent = s.talk;
+    const x = Math.min(Math.max(r.left - w.left + r.width/2, 130), w.width - 130);
+    tip.style.left = x+"px"; tip.style.top = (r.top - w.top - 6)+"px"; tip.style.opacity = 1;
+  };
+  g.addEventListener("mouseenter",show); g.addEventListener("focus",show);
+  g.addEventListener("mouseleave",()=>tip.style.opacity=0); g.addEventListener("blur",()=>tip.style.opacity=0);
+  g.addEventListener("click",()=>openTalk(s));
+  g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openTalk(s);}});
+});
+
+/* list below the sky (also the mobile view) */
+const list = document.getElementById("list");
+speakers.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).forEach(s=>{
+  const li = document.createElement("li"); li.dataset.theme = s.theme;
+  const b = document.createElement("button"); b.className = "entry";
+  b.innerHTML = "<strong></strong><span></span>";
+  b.firstChild.textContent = s.talk; b.lastChild.textContent = s.name+" · "+s.date;
+  b.style.borderLeft = "4px solid "+themes[s.theme].color;
+  b.addEventListener("click",()=>openTalk(s)); li.appendChild(b); list.appendChild(li);
+});
+
+/* theme filter */
+const chips = document.getElementById("chips");
+function chip(key,label,color){
+  const b = document.createElement("button"); b.className="chip"; b.setAttribute("aria-pressed", key==="all");
+  b.style.setProperty("--c",color); b.innerHTML = "<i></i><span></span>"; b.lastChild.textContent = label;
+  b.addEventListener("click",()=>setFilter(key)); b.dataset.key = key; chips.appendChild(b);
+}
+chip("all","All themes","#e8ecff");
+Object.keys(themes).forEach(k=>chip(k,themes[k].label,themes[k].color));
+function setFilter(key){
+  chips.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed", b.dataset.key===key));
+  document.querySelectorAll("[data-theme]").forEach(n=>n.classList.toggle("dim", key!=="all" && n.dataset.theme!==key));
+}
+
+/* reflection panel */
+const dlg = document.getElementById("dlg");
+document.getElementById("featured-talk").addEventListener("click", () => openTalk(byId[6]));
+function openTalk(s){
+  const t = themes[s.theme];
+  const tag = document.getElementById("d-theme"); tag.textContent = t.label;
+  document.getElementById("d-date").textContent = s.date;
+  document.getElementById("d-title").textContent = s.talk;
+  document.getElementById("d-by").textContent = "Guest speaker: "+s.name;
+  document.getElementById("d-take").textContent = "ICS 601 · Applied Computing Industry Seminar";
+  const bd = document.getElementById("d-body"); bd.innerHTML = "";
+  body.forEach(p=>{const e=document.createElement("p");e.className="t";e.textContent=p;bd.appendChild(e);});
+  tip.style.opacity = 0; dlg.showModal();
+}
+document.getElementById("d-close").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+</script>
+</body>
+</html>

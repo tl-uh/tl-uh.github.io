@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Projects · Tim Law</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#0a3342; --mid:#136a75; --shallow:#46b8b0; --sand:#e9d8a9;
+  --ridge-dark:#1b5a44; --ridge-light:#439660; --lava:#ff7a3d; --ink:#f3f7ee;
+  --display:"Fraunces",Georgia,serif; --body:"Figtree",system-ui,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  margin:0; min-height:100vh; color:var(--ink); font-family:var(--body);
+  background:
+    radial-gradient(ellipse at 20% 10%,rgba(70,184,176,.25),transparent 55%),
+    linear-gradient(180deg,var(--mid) 0%,var(--deep) 100%);
+  background-color:var(--deep);
+}
+.waves{position:fixed;inset:0;pointer-events:none;opacity:.12;z-index:0}
+header,main{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 24px}
+header{padding-top:48px;padding-bottom:8px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);margin:0 0 8px;letter-spacing:-.01em}
+header p{margin:0;max-width:56ch;font-size:1.05rem;line-height:1.5;color:#cfe6e2}
+.hint{margin-top:14px;font-size:.92rem;color:#a8d3cd}
+
+.chain{display:grid;grid-template-columns:repeat(12,1fr);gap:0 8px;padding:24px 0 80px;align-items:center}
+.island{
+  position:relative;display:block;width:100%;aspect-ratio:1/1;border:0;background:none;padding:0;
+  color:var(--ink);font:inherit;text-align:center;cursor:pointer;
+  animation:bob 8s ease-in-out infinite;
+}
+.island:nth-child(2){animation-delay:-2s}.island:nth-child(3){animation-delay:-4s}.island:nth-child(4){animation-delay:-6s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.island svg{position:absolute;inset:-6%;width:112%;height:112%;overflow:visible}
+.land{transition:filter .25s,transform .25s;transform-origin:50% 50%;transform-box:fill-box}
+.island:hover .land,.island:focus-visible .land{filter:drop-shadow(0 0 14px rgba(255,122,61,.75));transform:scale(1.025)}
+.island:focus-visible{outline:3px solid var(--lava);outline-offset:6px;border-radius:40%}
+.content{position:absolute;inset:25% 21%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.pic{width:46%;aspect-ratio:4/3;border-radius:8px;border:2px solid rgba(243,247,238,.85);display:grid;place-items:center;font-size:.6rem;color:rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.title{font-family:var(--display);font-weight:700;line-height:1.15;font-size:clamp(.95rem,1.5vw,1.15rem)}
+.desc{font-size:clamp(.72rem,1vw,.82rem);line-height:1.35;color:#e3f0dc;max-width:30ch}
+
+.i-main{grid-column:1/8;grid-row:1/4;aspect-ratio:1.08/1}
+.i-main .content{inset:24% 19%;gap:10px}
+.i-main .pic{width:40%}
+.i-main .title{font-size:clamp(1.3rem,2.6vw,2rem)}
+.i-main .desc{font-size:clamp(.85rem,1.2vw,1rem);max-width:36ch}
+.i-a{grid-column:7/11;grid-row:1}
+.i-b{grid-column:9/13;grid-row:2}
+.i-c{grid-column:6/10;grid-row:3}
+
+dialog{border:0;padding:0;max-width:min(560px,92vw);width:100%;border-radius:20px;color:var(--ink);
+  background:linear-gradient(160deg,var(--ridge-dark),var(--deep));box-shadow:0 20px 60px rgba(0,0,0,.55)}
+dialog::backdrop{background:rgba(5,25,33,.7)}
+.sheet{padding:28px}
+.sheet .pic{width:100%;aspect-ratio:16/9;font-size:.8rem;margin-bottom:18px}
+.sheet h2{font-family:var(--display);font-size:1.7rem;margin:0 0 10px}
+.sheet p{line-height:1.6;margin:0 0 14px;color:#e3f0dc}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0 0 20px;list-style:none}
+.tags li{font-size:.82rem;padding:4px 12px;border-radius:99px;background:rgba(255,255,255,.12)}
+.close{font:inherit;font-weight:600;color:#1a1208;background:var(--lava);border:0;border-radius:99px;padding:10px 20px;cursor:pointer}
+.close:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+
+@media (max-width:820px){
+  .chain{grid-template-columns:1fr;gap:28px;padding-top:12px}
+  .island,.i-main,.i-a,.i-b,.i-c{grid-column:1;grid-row:auto;max-width:460px;margin:0 auto}
+  .i-main{max-width:560px}
+  .content{inset:24% 18%}
+  .title{font-size:1.05rem}.desc{font-size:.82rem}
+}
+@media (prefers-reduced-motion:reduce){.island{animation:none}.land{transition:none}}
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="index.html" ><span class="mark" aria-hidden="true">≈</span>Tim Law</a><nav aria-label="Portfolio"><a href="projects.html" aria-current="page">Projects</a><a href="reflections.html">Reflections</a><a href="coursework.html">Coursework</a><a href="experience.html">Experience & education</a><a href="about.html">About me</a></nav></div></div>
+<svg class="waves" width="100%" height="100%" aria-hidden="true"><defs><pattern id="w" width="120" height="40" patternUnits="userSpaceOnUse"><path d="M0 20 Q30 6 60 20 T120 20" fill="none" stroke="#fff" stroke-width="1.5"/></pattern></defs><rect width="100%" height="100%" fill="url(#w)"/></svg>
+
+<header>
+  <h1>Projects</h1>
+  <p>Start with Cosplay Matcher, my final project, on the largest island. The three smaller islands are design examples.</p>
+  <p class="hint">Select an island to read more.</p>
+</header>
+
+<main>
+  <div class="chain" id="chain"></div>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="sheet">
+    <div class="pic" id="dlg-pic"></div>
+    <h2 id="dlg-title"></h2>
+    <p id="dlg-body"></p>
+    <ul class="tags" id="dlg-tags"></ul>
+    <button class="close" id="dlg-close">Back to the islands</button>
+  </div>
+</dialog>
+
+<script>
+const projects = [
+  {cls:"i-main",id:"cosplay-matcher",title:"Cosplay Matcher",
+   short:"My final project",
+   body:"Project walkthrough and results forthcoming.",
+   tags:["Final project"],g:["#883e35","#a45732"],
+   shapes:{shallow:"M6 56 C0 36 12 16 32 10 C48 -2 64 6 74 16 C92 20 102 38 95 56 C100 74 84 92 64 95 C46 104 28 96 16 84 C9 77 7 66 6 56 Z",
+           sand:"M10 56 C5 40 15 22 34 16 C48 6 62 11 72 20 C88 24 96 40 90 56 C94 72 80 88 62 90 C46 98 30 92 20 82 C14 76 11 66 10 56 Z",
+           ridge:"M19 56 C15 43 23 31 38 26 C50 18 62 22 70 29 C82 32 87 44 82 56 C84 68 74 80 60 82 C46 88 34 84 27 76 C22 70 20 62 19 56 Z"}},
+  {cls:"i-a",title:"Ahupuaʻa Water Dashboard",
+   short:"Streamflow data from a watershed, made readable.",
+   body:"This island is a design example. A project description, screenshot, and verified result will go here.",
+   tags:["JavaScript","Data visualization","APIs"],g:["#3a7bd5","#46b8b0"],
+   shapes:{shallow:"M8 50 C4 30 22 12 44 12 C66 8 90 24 92 48 C96 70 74 92 50 90 C28 96 10 74 8 50 Z",
+           sand:"M12 50 C9 33 25 17 44 17 C64 13 86 27 88 48 C91 68 71 86 50 85 C30 90 14 71 12 50 Z",
+           ridge:"M20 50 C18 37 30 26 45 26 C61 24 78 34 79 48 C81 63 66 76 50 75 C34 78 21 64 20 50 Z"}},
+  {cls:"i-b",title:"ʻŌlelo Flashcard Coach",
+   short:"A study buddy that quizzes Hawaiian vocabulary.",
+   body:"This island is a design example. A project description, screenshot, and verified result will go here.",
+   tags:["Python","Language models","Education"],g:["#8e5bd6","#e0675a"],
+   shapes:{shallow:"M10 46 C6 26 26 8 50 10 C74 8 94 28 90 50 C94 72 70 94 46 90 C22 92 6 70 10 46 Z",
+           sand:"M14 47 C11 30 28 14 50 15 C72 13 88 31 86 50 C89 69 68 87 46 85 C25 87 11 67 14 47 Z",
+           ridge:"M22 48 C20 36 33 25 50 25 C67 24 78 37 77 50 C79 64 63 75 46 74 C31 76 21 62 22 48 Z"}},
+  {cls:"i-c",title:"Trail Crowd Predictor",
+   short:"Forecasts how busy a hike will be.",
+   body:"This island is a design example. A project description, screenshot, and verified result will go here.",
+   tags:["Time series","Python","Scikit-learn"],g:["#2f9e6f","#e9c46a"],
+   shapes:{shallow:"M6 52 C2 34 18 14 40 12 C62 6 90 20 94 44 C98 68 78 90 54 92 C30 98 10 74 6 52 Z",
+           sand:"M10 52 C7 37 21 19 40 17 C60 12 86 25 90 45 C93 66 74 86 54 87 C32 92 13 71 10 52 Z",
+           ridge:"M18 52 C16 40 27 29 41 27 C58 23 77 33 80 47 C82 62 67 75 53 76 C36 80 19 65 18 52 Z"}}
+];
+
+const chain = document.getElementById("chain");
+projects.forEach((p, i) => {
+  const gid = "g" + i;
+  const b = document.createElement("button");
+  b.className = "island " + p.cls;
+  if (p.id) b.id = p.id;
+  b.setAttribute("aria-label", p.title + ": open details");
+  b.innerHTML =
+    '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+    '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b9d64"/><stop offset="1" stop-color="#1b5a44"/></linearGradient></defs>' +
+    '<path d="' + p.shapes.shallow + '" fill="#46b8b0" opacity=".35"/>' +
+    '<g class="land"><path d="' + p.shapes.sand + '" fill="#e9d8a9"/>' +
+    '<path d="' + p.shapes.ridge + '" fill="url(#' + gid + ')"/></g></svg>' +
+    '<span class="content"><span class="pic" style="background:linear-gradient(135deg,' + p.g[0] + ',' + p.g[1] + ')">' + (p.id ? 'CM' : 'Map study') + '</span>' +
+    '<span class="title">' + p.title + '</span><span class="desc">' + p.short + '</span></span>';
+  b.addEventListener("click", () => openProject(p));
+  chain.appendChild(b);
+});
+
+const dlg = document.getElementById("dlg");
+function openProject(p){
+  document.getElementById("dlg-title").textContent = p.title;
+  document.getElementById("dlg-body").textContent = p.body;
+  const pic = document.getElementById("dlg-pic");
+  pic.textContent = p.id ? "CM" : "Illustrative project";
+  pic.style.background = "linear-gradient(135deg," + p.g[0] + "," + p.g[1] + ")";
+  const tags = document.getElementById("dlg-tags");
+  tags.innerHTML = "";
+  p.tags.forEach(t => { const li = document.createElement("li"); li.textContent = t; tags.appendChild(li); });
+  dlg.showModal();
+}
+if (location.hash === "#cosplay-matcher") {
+  const island = document.getElementById("cosplay-matcher");
+  island.focus();
+  island.click();
+}
+document.getElementById("dlg-close").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+</script>
+</body>
+</html>

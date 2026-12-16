@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Experience & education · Tim Law</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea1:#0b5870; --sea2:#1b8fa3; --stream:#5ec4cf; --paper:#fffdf6; --ink:#1c2b22;
+  --display:"Spectral",Georgia,serif; --body:"Figtree",system-ui,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-family:var(--body);color:var(--ink);background:#dcebe3}
+.sea{background:linear-gradient(180deg,var(--sea1),var(--sea2) 75%,#4fb7c4);color:#fff;padding:52px 24px 70px;border-radius:0 0 50% 50%/0 0 46px 46px}
+.sea .in{max-width:1040px;margin:0 auto}
+.dir{font-size:.9rem;opacity:.85;margin:0 0 10px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1.1;margin:0 0 10px}
+.sea p.lead{margin:0;max-width:58ch;line-height:1.55;font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{font:inherit;font-weight:500;font-size:.9rem;color:#fff;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.55);border-radius:99px;padding:7px 16px;cursor:pointer}
+.chip[aria-pressed="true"]{background:#fff;color:var(--sea1);border-color:#fff}
+.chip:focus-visible,.card:focus-visible,.stone:focus-visible,.close:focus-visible,.up:focus-visible{outline:3px solid #ffb703;outline-offset:3px}
+
+.zone{background:var(--bg);color:var(--zink);padding:44px 24px 40px}
+.zin{max-width:1040px;margin:0 auto}
+.zhead{text-align:center;margin-bottom:28px}
+.zhead h2{font-family:var(--display);font-size:1.7rem;margin:0}
+.zhead p{margin:4px 0 0;font-size:.95rem;opacity:.85}
+.seq{position:relative}
+.seq .stream{position:absolute;top:0;left:calc(50% - 40px);width:80px;height:100%;display:block}
+.flow{animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:34}}
+.work{display:block;margin:0 0 14px calc(50% + 46px);width:calc(50% - 46px)}
+.lgroup{position:absolute;left:0;top:0;width:calc(50% - 46px);display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.card,.stone{position:relative;font:inherit;text-align:left;border:0;cursor:pointer;color:var(--ink);transition:transform .2s,opacity .25s}
+.card{background:var(--paper);border-radius:12px;padding:12px 16px;width:100%;max-width:430px;box-shadow:0 2px 0 rgba(0,0,0,.08),0 8px 18px rgba(20,50,40,.16)}
+.card strong{display:block;font-family:var(--display);font-size:1.06rem;line-height:1.2}
+.card span{display:block;font-size:.92rem;margin-top:3px;color:#3d4f45}
+.stone{background:linear-gradient(180deg,#dfe2df,#b9beba);border-radius:99px;padding:8px 16px;font-size:.88rem;font-weight:500;box-shadow:0 3px 6px rgba(20,40,30,.3);max-width:430px}
+.card:hover,.stone:hover{transform:translateY(-2px)}
+.work::before,.lgroup .card::before,.lgroup .stone::before{content:"";position:absolute;top:50%;height:3px;background:var(--stream);width:46px}
+.work::before{left:-46px}
+.lgroup .card::before,.lgroup .stone::before{right:-46px}
+.lgroup .card::before{height:5px;margin-top:-1px}
+.lgroup .stone::before{width:30px;right:-30px;height:2px}
+.dim{opacity:.2}
+.peak{background:linear-gradient(180deg,#24523a,#dcebe3);padding:46px 24px 90px;text-align:center}
+.peak p{margin:0;font-family:var(--display);font-size:1.15rem;color:#16322a}
+.up{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));font:inherit;font-weight:600;color:#fff;background:var(--sea1);border:0;border-radius:99px;padding:10px 18px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .2s}
+.up.on{opacity:1;pointer-events:auto}
+
+dialog{border:0;padding:0;width:min(620px,94vw);max-height:90vh;border-radius:18px;background:#f6f9f2;color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.55)}
+dialog::backdrop{background:rgba(8,34,28,.72)}
+.sheet{padding:30px}
+.tags{display:flex;flex-wrap:wrap;gap:6px 10px;margin:0 0 8px;padding:0;list-style:none;font-size:.86rem}
+.tags li{padding:3px 11px;border-radius:99px;background:#d7e9e4;font-weight:600}
+.sheet h2{font-family:var(--display);font-size:1.7rem;line-height:1.15;margin:6px 0 2px}
+.org{margin:0 0 14px;color:#3d5a50;font-size:1.02rem}
+.sheet h3{font-family:var(--display);font-size:1.02rem;margin:16px 0 4px}
+.sheet p.t{line-height:1.65;margin:0;max-width:62ch}
+.close{font:inherit;font-weight:600;color:#fff;background:var(--sea1);border:0;border-radius:99px;padding:10px 22px;cursor:pointer;margin-top:22px}
+
+@media (max-width:700px){
+  .seq{padding-left:56px}
+  .seq .stream{left:0;width:56px}
+  .work{margin:0 0 14px;width:100%}
+  .lgroup{position:static;width:100%;align-items:flex-start;margin:0 0 14px}
+  .work::before,.lgroup .card::before,.lgroup .stone::before{left:-28px;right:auto;width:28px}
+  .zhead{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}.card,.stone{transition:none}}
+</style>
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="mast"><div class="mast-inner"><a class="brand" href="index.html" ><span class="mark" aria-hidden="true">≈</span>Tim Law</a><nav aria-label="Portfolio"><a href="projects.html">Projects</a><a href="reflections.html">Reflections</a><a href="coursework.html">Coursework</a><a href="experience.html" aria-current="page">Experience & education</a><a href="about.html">About me</a></nav></div></div>
+<header class="sea">
+  <div class="in">
+    <p class="dir">Makai, toward the sea</p>
+    <h1>Experience and education</h1>
+    <p class="lead">Start at the shore with where I am now, then follow the stream upstream, mauka, toward the mountains and where it all began.</p>
+    <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+  </div>
+</header>
+<main id="valley"></main>
+<footer class="peak"><p>Mauka, where it began.</p></footer>
+<button class="up" id="up">Back to the shore</button>
+
+<dialog id="dlg" aria-labelledby="d-title">
+  <div class="sheet">
+    <ul class="tags" id="d-tags"></ul>
+    <h2 id="d-title"></h2>
+    <p class="org" id="d-org"></p>
+    <h3 id="d-h"></h3><p class="t" id="d-p"></p>
+    <button class="close" id="d-close">Back to the stream</button>
+  </div>
+</dialog>
+
+<script>
+const zones = [
+  {name:"The shore",gloss:"Current: where the stream meets the sea",w:36,bg:"linear-gradient(180deg,#f3e6bf,#e8dba9)",ink:"#2b2414",
+   work:[["Central Pacific Bank","AVP, AI Program Management"],["U.S. Air Force Reserve","Medical Service Corps Officer"]],
+   left:[{at:"beside:1",items:[["edu","University of Hawaiʻi at Mānoa","Graduate Certificate (GCERT) in Applied Computing"]]}]},
+  {name:"The lowlands",gloss:"Strategy and operations at scale",w:28,bg:"linear-gradient(180deg,#e8dba9,#cfe6b0 14%,#bcd994)",ink:"#1c2b14",
+   work:[["Atlassian","Global Site Lead / Principal Program Manager, CTO Strategic Initiatives"],["Veritas","Chief of Staff / Principal Program Manager, Strategy & Operations"],["Amazon Web Services","Worldwide Public Sector Industry Strategy Program Manager"],["Amazon Web Services","Executive Briefing Program Manager"],["Microsoft","Executive Engagement Program Manager"]],
+   left:[{at:"between:2",items:[["edu","Northwestern University, Kellogg School of Management","M.B.A."]]},
+         {at:"between:3",items:[["cert","Amazon Web Services","Solutions Architect – Associate"],["cert","Amazon Web Services","Certified Cloud Practitioner"]]},
+         {at:"between:4",items:[["cert","Project Management Institute (PMI)","Project Management Professional (PMP)"]]},
+         {at:"beside:5",items:[["edu","University of Washington","B.A. in Business Administration"]]}]},
+  {name:"The farmland",gloss:"Program management across industries",w:20,bg:"linear-gradient(180deg,#bcd994,#c4d583 16%,#a8bf72)",ink:"#1d2a12",
+   work:[["University of Washington","Co-Director, Study Abroad: Corporate Social Responsibility in Thailand & Cambodia"],["Boeing","Federal Program Manager"],["Attorney General's Office of Washington State","Paralegal"],["Seattle Central College","Automation Program Manager"],["Microsoft","Hardware Program Manager"]],
+   left:[{at:"between:4",items:[["cert","Microsoft","Azure Fundamentals"]]}]},
+  {name:"The headwaters",gloss:"Where the stream began",w:12,bg:"linear-gradient(180deg,#a8bf72,#3f7a58 18%,#24523a)",ink:"#f1fff6",
+   work:[["Valve Corporation","Support Engineer"],["Ginza","Sushi Chef"],["Genki Sushi","Dishwasher"]],
+   left:[{at:"beside:1",items:[["edu","Seattle Central College","A.A. in Business"]]},{at:"beside:2",items:[["edu","Bellevue College","A.A.S. in Early Childhood Education"]]}]}
+];
+const kindName = {work:"Work",edu:"Education",cert:"Certification"};
+const heading = {work:"What I did",edu:"What I studied",cert:"What it covers"};
+const flowD = "M40 0 C18 50 62 50 40 100 C18 150 62 150 40 200";
+const valley = document.getElementById("valley");
+
+function entry(kind, zone, a, b){
+  const el = document.createElement("button");
+  el.dataset.kind = kind;
+  if(kind==="cert"){ el.className = "stone"; el.textContent = a+": "+b; }
+  else { el.className = "card"+(kind==="work"?" work":""); el.innerHTML = "<strong></strong><span></span>"; el.firstChild.textContent = a; el.lastChild.textContent = b; }
+  el.setAttribute("aria-label", a+": "+b+" ("+kindName[kind]+")");
+  el.addEventListener("click",()=>openEntry(kind,zone,a,b));
+  return el;
+}
+zones.forEach(z=>{
+  const sec = document.createElement("section"); sec.className = "zone";
+  sec.style.setProperty("--bg",z.bg); sec.style.setProperty("--zink",z.ink);
+  sec.innerHTML = '<div class="zin"><div class="zhead"><h2></h2><p></p></div><div class="seq">' +
+    '<svg class="stream" viewBox="0 0 80 200" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="'+flowD+'" fill="none" stroke="#5ec4cf" stroke-width="'+z.w+'" vector-effect="non-scaling-stroke"/>' +
+    '<path class="flow" d="'+flowD+'" fill="none" stroke="#e8fbff" stroke-opacity=".75" stroke-width="2" stroke-dasharray="3 14" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></div></div>';
+  sec.querySelector("h2").textContent = z.name; sec.querySelector(".zhead p").textContent = z.gloss;
+  const seq = sec.querySelector(".seq");
+  z.work.forEach(([a,b],i)=>{
+    seq.appendChild(entry("work",z,a,b));
+    z.left.filter(g=>+g.at.split(":")[1]===i+1).forEach(g=>{
+      const box = document.createElement("div"); box.className = "lgroup"; box.dataset.at = g.at;
+      g.items.forEach(([k,a2,b2])=>box.appendChild(entry(k,z,a2,b2)));
+      seq.appendChild(box);
+    });
+  });
+  valley.appendChild(sec);
+});
+
+/* Desktop: place each left-side item at its anchor (between two roles, or beside one), nudging apart if they crowd. */
+const desk = matchMedia("(min-width:701px)");
+function layout(){
+  document.querySelectorAll(".seq").forEach(seq=>{
+    const groups = [...seq.querySelectorAll(":scope > .lgroup")];
+    seq.style.minHeight = "";
+    if(!desk.matches){ groups.forEach(g=>g.style.top=""); return; }
+    const ws = [...seq.querySelectorAll(":scope > .work")];
+    const items = groups.map(g=>{
+      const [t,k] = g.dataset.at.split(":"), n = +k, a = ws[n-1];
+      const c = t==="between" ? (a.offsetTop + a.offsetHeight + ws[n].offsetTop)/2 : a.offsetTop + a.offsetHeight/2;
+      return {g, h:g.offsetHeight, top:c - g.offsetHeight/2, c};
+    }).sort((x,y)=>x.c-y.c);
+    const GAP = 12;
+    for(let it=0; it<40; it++){
+      for(let i=1;i<items.length;i++){
+        const o = items[i-1].top + items[i-1].h + GAP - items[i].top;
+        if(o>0){ items[i-1].top -= o/2; items[i].top += o/2; }
+      }
+    }
+    if(items.length && items[0].top<0) items[0].top = 0;
+    for(let i=1;i<items.length;i++) items[i].top = Math.max(items[i].top, items[i-1].top + items[i-1].h + GAP);
+    let bottom = ws.length ? ws[ws.length-1].offsetTop + ws[ws.length-1].offsetHeight : 0;
+    items.forEach(x=>{ x.g.style.top = x.top+"px"; bottom = Math.max(bottom, x.top + x.h); });
+    seq.style.minHeight = bottom+"px";
+  });
+}
+layout();
+addEventListener("resize",layout);
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+
+const chips = document.getElementById("chips");
+[["all","Everything"],["work","Work"],["edu","Education"],["cert","Certifications"]].forEach(([k,label])=>{
+  const b = document.createElement("button"); b.className = "chip"; b.textContent = label; b.dataset.key = k; b.setAttribute("aria-pressed", k==="all");
+  b.addEventListener("click",()=>{
+    chips.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed", x.dataset.key===k));
+    document.querySelectorAll("[data-kind]").forEach(n=>n.classList.toggle("dim", k!=="all" && n.dataset.kind!==k));
+  });
+  chips.appendChild(b);
+});
+
+const dlg = document.getElementById("dlg");
+function openEntry(kind,zone,a,b){
+  const tags = document.getElementById("d-tags"); tags.innerHTML = "";
+  [kindName[kind], zone.name].forEach(x=>{const li=document.createElement("li");li.textContent=x;tags.appendChild(li);});
+  document.getElementById("d-title").textContent = b;
+  document.getElementById("d-org").textContent = a;
+  document.getElementById("d-h").textContent = heading[kind];
+  document.getElementById("d-p").textContent = "Career notes forthcoming.";
+  dlg.showModal();
+}
+document.getElementById("d-close").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+
+const up = document.getElementById("up");
+up.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+addEventListener("scroll",()=>up.classList.toggle("on", scrollY>600),{passive:true});
+</script>
+</body>
+</html>
